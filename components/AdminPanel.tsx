@@ -19,18 +19,9 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ settings, onChange }) => {
   const fieldValueStyle = "text-[14px] font-bold text-[#000000] tracking-normal";
 
   return (
-    <div className="bg-white border-l h-screen w-full md:w-[400px] p-8 overflow-y-auto fixed right-0 top-0 z-50 transition-all duration-300 shadow-2xl">
-      {/* Header */}
-      <div className="flex items-start justify-between mb-10">
-        <div>
-          <h2 className="text-3xl font-black text-[#000000] tracking-tight mb-1">Designer Core</h2>
-          <p className="text-sm text-neutral-400 font-bold uppercase tracking-[0.2em]">Brand Logic v4.1</p>
-        </div>
-        <button className="bg-black text-white text-[11px] h-[45px] px-3 rounded-[6px] font-black tracking-widest uppercase">
-          ADMIN
-        </button>
-      </div>
+    <div className="bg-white border-l h-full w-full md:w-[400px] p-8 overflow-y-auto fixed right-0 top-0 z-50 transition-all pt-[112px]">
 
+      
       {/* Tabs */}
       <div className="flex border-b border-neutral-100 mb-8 relative">
         <button 
@@ -46,16 +37,16 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ settings, onChange }) => {
           Content Slides
         </button>
         {/* Active Underline */}
-        <div className={`absolute bottom-0 h-1 bg-black transition-all duration-300 ${activeTab === 'title' ? 'left-0 w-1/2' : 'left-1/2 w-1/2'}`} />
+        <div className={`absolute bottom-0 h-[2px] bg-black transition-all duration-300 ${activeTab === 'title' ? 'left-0 w-1/2' : 'left-1/2 w-1/2'}`} />
       </div>
 
       <div className="space-y-[32px]">
         {/* Typography Section */}
         <section>
-          <h3 className={h3Style}>Typography Settings</h3>
+          <h3 className={h3Style}>Common Design</h3>
           
           <div className="mb-[20px]">
-            <label className={fieldLabelStyle}>Base Font</label>
+            <label className={fieldLabelStyle}>기준 폰트</label>
             <div className="relative group mt-[12px]">
               <select 
                 value={activeTab === 'title' ? settings.titleFont : settings.contentFont} 
@@ -76,7 +67,7 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ settings, onChange }) => {
             {/* Font Size */}
             <div>
               <div className="flex justify-between items-end mb-[12px]">
-                <label className={fieldLabelStyle}>Font Size</label>
+                <label className={fieldLabelStyle}>폰트 사이즈</label>
                 <span className={fieldValueStyle}>
                   {activeTab === 'title' ? settings.titleFontSize : settings.fontSize}px
                 </span>
@@ -94,7 +85,7 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ settings, onChange }) => {
             {/* Line Height */}
             <div>
               <div className="flex justify-between items-end mb-[12px]">
-                <label className={fieldLabelStyle}>Line Height</label>
+                <label className={fieldLabelStyle}>줄 사이 간격</label>
                 <span className={fieldValueStyle}>
                   {activeTab === 'title' ? settings.titleLineHeight : settings.lineHeight}
                 </span>
@@ -113,7 +104,7 @@ const AdminPanel: React.FC<AdminPanelProps> = ({ settings, onChange }) => {
             {/* Inner Padding */}
             <div>
               <div className="flex justify-between items-end mb-[12px]">
-                <label className={fieldLabelStyle}>Inner Padding</label>
+                <label className={fieldLabelStyle}>좌우 상단 여백</label>
                 <span className={fieldValueStyle}>
                   {activeTab === 'title' ? settings.titlePadding : settings.padding}px
                 </span>

@@ -226,7 +226,7 @@ const App: React.FC = () => {
   const isGlobalDisabled = isProcessing || cooldownRemaining > 0 || isExporting;
 
   // DESIGN SYSTEM STYLES
-  const h3Style = "text-[14px] font-black text-[#B7B7B7] uppercase tracking-[0.15em] mb-[20px]";
+  const h3Style = "text-[14px] font-black text-[#b7b7b7] uppercase tracking-[0.15em] mb-[20px]";
   const h4Style = "text-[14px] font-bold text-[#000000]";
   const h5Style = "text-[13px] font-bold text-[#000000]";
   const subDescStyle = "text-[13px] font-normal text-[#AAAAAA]";
@@ -247,7 +247,12 @@ const App: React.FC = () => {
       {/* GLOBAL HEADER */}
       <header className="h-[80px] bg-white border-b border-neutral-100 flex items-center justify-between px-8 z-[60] shrink-0">
         <div className="flex items-center">
-          <h1 className="text-[32px] font-extrabold uppercase tracking-tighter leading-none select-none">INSTAMAKER</h1>
+          <img 
+  src="/logo.svg"
+  alt="Instamaker"
+  className="h-[28px] object-contain"
+/>
+
         </div>
         <div className="flex items-center gap-[8px]">
           <button 
@@ -293,7 +298,8 @@ const App: React.FC = () => {
             
             {/* GROUP 1: SUMMARIZER */}
             <section>
-              <h3 className={h3Style}>SUMMARIZER</h3>
+              <h3 className={h3Style}>1. SUMMARIZER</h3>
+                <h4 className={h4Style + " mb-[12px]"}>요약하기</h4>
               <div className="flex flex-col gap-[8px]">
                 <textarea 
                   className="w-full h-32 p-4 text-sm border border-neutral-100 rounded-[6px] focus:ring-1 focus:ring-black outline-none resize-none bg-neutral-50/50" 
@@ -320,23 +326,23 @@ const App: React.FC = () => {
                 <button 
                   onClick={handleAISummarize} 
                   disabled={isGlobalDisabled || !pastedText} 
-                  className={`w-full ${actionButtonClass} ${h5Style} capitalize tracking-normal`}
+                  className={`w-full ${actionButtonClass} ${h4Style} capitalize tracking-normal`}
                 >
-                  Split Carousel Content
+                  요약하기
                 </button>
               </div>
             </section>
 
-            <div className="py-[25px]">
+            <div className="py-[30px]">
               <div className="border-t border-black/5"></div>
             </div>
 
             {/* GROUP 2: CAROUSEL TRACK */}
             <section>
-              <h3 className={h3Style}>CAROUSEL TRACK</h3>
+              <h3 className={h3Style}>2. CAROUSEL TRACK</h3>
               
               <div className="mb-[20px]">
-                <h4 className={h4Style + " mb-[12px]"}>Image</h4>
+                <h4 className={h4Style + " mb-[12px]"}>이미지 슬라이드</h4>
                 <div className="flex gap-[8px] overflow-x-auto scrollbar-hide">
                   {slides.map((s, idx) => (
                     <div key={s.id} className="relative flex-shrink-0 group">
@@ -371,7 +377,7 @@ const App: React.FC = () => {
               </div>
 
               <div>
-                <h4 className={h4Style + " mb-[12px]"}>Text Content</h4>
+                <h4 className={h4Style + " mb-[12px]"}>텍스트 컨텐츠</h4>
                 <div className="flex gap-[8px]">
                   <textarea 
                     className="flex-1 h-36 p-4 text-sm border border-neutral-100 rounded-[6px] outline-none focus:ring-1 focus:ring-black bg-neutral-50/50 resize-none" 
@@ -386,19 +392,19 @@ const App: React.FC = () => {
               </div>
             </section>
 
-            <div className="py-[25px]">
+            <div className="py-[30px]">
               <div className="border-t border-black/5"></div>
             </div>
 
             {/* GROUP 3: SLIDE EDIT */}
             <section>
-              <h3 className={h3Style}>SLIDE EDIT</h3>
+              <h3 className={h3Style}>3.SLIDE EDIT</h3>
               
               <div className="space-y-[32px]">
                 {/* 1. Readability Boost */}
                 <div>
                   <div className="flex items-center justify-between gap-[8px]">
-                    <h4 className={h4Style}>Readability Boost</h4>
+                    <h4 className={h4Style}>가독성 높이기</h4>
                     <div className="flex items-center gap-[8px]">
                       <span className="text-[14px] font-bold text-[#000000]">
                         {Math.round(adminSettings.textProtectionIntensity * 100)}%
@@ -412,7 +418,7 @@ const App: React.FC = () => {
                       </button>
                     </div>
                   </div>
-                  <p className={subDescStyle} style={{ marginTop: '3px' }}>Adds dynamic shadow for text contrast</p>
+                  <p className={subDescStyle} style={{ marginTop: '0px' }}>글자 뒤로 어두운 그라데이션을 추가합니다.</p>
                   {isReadabilityMode && (
                     <div className="mt-[12px] p-5 bg-neutral-50 rounded-[6px] border border-neutral-100 animate-in slide-in-from-top-2 duration-300 shadow-none">
                       <input 
@@ -431,7 +437,7 @@ const App: React.FC = () => {
                 {/* 2. Image Focus Position */}
                 <div>
                   <div className="flex items-center justify-between gap-[8px]">
-                    <h4 className={h4Style}>Image Focus Position</h4>
+                    <h4 className={h4Style}>이미지 스케일 조정</h4>
                     <button onClick={() => setIsFocusMode(!isFocusMode)} disabled={!currentSlide.image || isGlobalDisabled} className="p-1 transition-transform duration-300">
                       <span className={`block transition-transform duration-300 ${isFocusMode ? 'rotate-180' : ''}`}>
                         <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-neutral-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -440,7 +446,7 @@ const App: React.FC = () => {
                       </span>
                     </button>
                   </div>
-                  <p className={subDescStyle} style={{ marginTop: '3px' }}>Drag the image to adjust framing and focus</p>
+                  <p className={subDescStyle} style={{ marginTop: '0px' }}>이미지를 확대 및 축소와 위치를 조정합니다.</p>
                   {isFocusMode && (
                     <div className="mt-[12px] p-5 bg-neutral-50 rounded-[6px] border border-neutral-100 animate-in slide-in-from-top-2 duration-300 shadow-none">
                       <input 
@@ -452,14 +458,14 @@ const App: React.FC = () => {
                         onChange={(e) => updateSlide(currentSlideIndex, { zoom: parseFloat(e.target.value) })} 
                         className="w-full accent-black mb-2" 
                       />
-                      <p className="text-[10px] text-neutral-400 font-bold text-center italic tracking-tight uppercase">Adjust via preview drag</p>
+                      <p className="text-[10px] text-neutral-400 font-bold text-center italic tracking-tight uppercase">프리뷰에서 위치를 조정할 수 있어요</p>
                     </div>
                   )}
                 </div>
 
                 {/* 3. Image Tone */}
                 <div>
-                  <h4 className={h4Style + " mb-[12px]"}>Image Tone</h4>
+                  <h4 className={h4Style + " mb-[12px]"}>이미지 필터</h4>
                   <div className="grid grid-cols-2 gap-[8px]">
                     {MOOD_PRESETS.map((mood) => {
                       const isSelected = adminSettings.overlayOpacity === mood.settings.overlayOpacity && adminSettings.imageSaturate === mood.settings.imageSaturate;
