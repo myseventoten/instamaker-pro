@@ -1,0 +1,7 @@
+{
+  "name": "InstaMaker Pro",
+  "description": "A professional-grade Instagram carousel content creation platform for non-designers. Includes AI-powered background removal, automated text summarization, 9-section layout controls, and a designer-controlled admin panel for consistent branding.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
