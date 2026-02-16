@@ -123,23 +123,6 @@ const SlideCore: React.FC<SlideCoreProps> = ({ slide, settings, isTitle, showLog
       </div>
 
       {/* Brand Logo Overlay - Pixel-perfect bottom-right placement */}
-      {showLogo && (
-        <img 
-          src="/public/logo.jpg" 
-          style={{
-            position: 'absolute',
-            bottom: '80px',
-            right: '80px',
-            height: '60px',
-            width: 'auto',
-            zIndex: 100,
-            objectFit: 'contain',
-            pointerEvents: 'none',
-            opacity: 0.95
-          }} 
-          alt="brand logo"
-        />
-      )}
     </div>
   );
 };
